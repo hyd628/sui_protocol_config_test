@@ -1,0 +1,14 @@
+{
+  "name": "sui-gasless-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx get_gasless_allowed_tokens.ts"
+  },
+  "dependencies": {
+    "@mysten/sui": "^2.16.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

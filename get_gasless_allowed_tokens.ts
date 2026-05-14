@@ -17,12 +17,15 @@ const client = new SuiGrpcClient({
 
 const { response } = await client.ledgerService.getEpoch({
     readMask: {
-        paths: ['protocol_config.attributes'],
+        paths: ['protocol_config.protocol_version', 'protocol_config.attributes'],
     },
 });
 
+const protocolVersion = response.epoch?.protocolConfig?.protocolVersion;
 const attributes = response.epoch?.protocolConfig?.attributes ?? {};
 const raw = attributes['gasless_allowed_token_types'];
+
+console.log(`Current protocol version on ${network}: ${protocolVersion ?? '(unknown)'}`);
 
 if (raw === undefined || raw === null || raw === '') {
     console.log(`gasless_allowed_token_types is not set on ${network} (gasless transfers disabled).`);
@@ -41,7 +44,7 @@ for (const match of raw.matchAll(pairRegex)) {
     });
 }
 
-console.log(`Gasless-allowed token types on ${network}:`);
+console.log(`Gasless-allowed token types on ${network} (protocol v${protocolVersion ?? '?'}):`);
 if (pairs.length === 0) {
     console.log(`  (could not parse; raw value: ${raw})`);
 } else {
